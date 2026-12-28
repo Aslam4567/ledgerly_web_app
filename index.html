@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ledgerly — a friendly personal finance dashboard for tracking spending, budgets and cash flow.">
+  <title>Ledgerly — See your money clearly</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b4bf5'/%3E%3Crect x='16' y='32' width='7' height='17' rx='3' fill='%23fff'/%3E%3Crect x='28' y='23' width='7' height='26' rx='3' fill='%23fff' opacity='.82'/%3E%3Crect x='40' y='14' width='7' height='35' rx='3' fill='%23fff' opacity='.64'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to main content</a>
+
+  <div class="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Ledgerly navigation">
+      <div class="sidebar-top">
+        <a class="logo" href="#overview" aria-label="Ledgerly home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28">
+              <rect x="5" y="14" width="4" height="9" rx="1.6" fill="#fff"/>
+              <rect x="12" y="10" width="4" height="13" rx="1.6" fill="#fff" opacity=".82"/>
+              <rect x="19" y="6" width="4" height="17" rx="1.6" fill="#fff" opacity=".64"/>
+            </svg>
+          </span>
+          <span class="logo-text">Ledgerly</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <p class="side-label">Workspace</p>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <a class="side-link is-active" href="#overview" data-nav="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>
+          Overview
+        </a>
+        <a class="side-link" href="#transactions-card" data-nav="transactions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12m0 0-3.2-3.2M19 7l-3.2 3.2M17 17H5m0 0 3.2-3.2M5 17l3.2 3.2"/></svg>
+          Transactions
+        </a>
+        <a class="side-link" href="#cashflow-card" data-nav="cashflow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12.5 15V8M17 15v-6"/></svg>
+          Cash flow
+        </a>
+        <a class="side-link" href="#budgets-card" data-nav="budgets">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8h-8V4Z"/><path d="M14.5 3.4A8 8 0 0 1 20.6 9.5h-6.1V3.4Z"/></svg>
+          Budgets
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="goal-card">
+        <div class="goal-head">
+          <span class="goal-icon" aria-hidden="true">🌱</span>
+          <span class="goal-kicker">Savings goal</span>
+        </div>
+        <h3>Emergency fund</h3>
+        <p class="goal-amounts"><strong>$7,200</strong> <span>of $10,000</span></p>
+        <div class="goal-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Emergency fund progress">
+          <span style="width: 72%"></span>
+        </div>
+        <p class="goal-note">72% there — keep the pace.</p>
+      </div>
+
+      <button class="reset-btn" id="reset-demo" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+        Reset demo data
+      </button>
+      <p class="side-version">Ledgerly 1.0 · local demo</p>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <div class="topbar-title">
+          <p class="topbar-date" id="today-label">Today</p>
+          <h1 id="greeting">Good afternoon, Maya.</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="month-picker">
+            <label for="month-select">Month</label>
+            <select id="month-select" aria-label="Select month"></select>
+          </div>
+          <button class="btn btn-primary" id="add-transaction-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add transaction</span>
+          </button>
+          <div class="user-chip">
+            <span class="user-avatar" aria-hidden="true">M</span>
+            <span class="user-name">Maya Chen</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="overview">
+        <!-- SUMMARY -->
+        <section class="summary-row" aria-label="Monthly summary">
+          <article class="card balance-card">
+            <div class="balance-copy">
+              <p class="card-label">Total balance</p>
+              <p class="balance-amount" id="total-balance">$0</p>
+              <p class="balance-note">Checking &amp; savings · demo data</p>
+            </div>
+            <div class="balance-chips">
+              <span class="balance-chip" id="savings-chip">Savings rate 0%</span>
+              <span class="balance-chip balance-chip-ghost">2 accounts</span>
+            </div>
+            <svg class="balance-watermark" viewBox="0 0 180 180" aria-hidden="true">
+              <circle cx="140" cy="40" r="70" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="22"/>
+              <circle cx="140" cy="40" r="112" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+            </svg>
+          </article>
+
+          <article class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-icon stat-icon-income" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              </span>
+              <p class="stat-label">Income</p>
+            </div>
+            <strong class="stat-value" id="summary-income">$0</strong>
+            <p class="stat-sub" id="income-sub">This month</p>
+          </article>
+
+          <article class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-icon stat-icon-expense" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </span>
+              <p class="stat-label">Spending</p>
+            </div>
+            <strong class="stat-value" id="summary-expenses">$0</strong>
+            <p class="stat-sub" id="expense-sub">This month</p>
+          </article>
+
+          <article class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-icon stat-icon-net" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></svg>
+              </span>
+              <p class="stat-label">Net saved</p>
+            </div>
+            <strong class="stat-value" id="summary-net">$0</strong>
+            <p class="stat-sub" id="net-sub">Income minus spending</p>
+          </article>
+        </section>
+
+        <!-- DASHBOARD GRID -->
+        <div class="dashboard-grid">
+          <div class="dash-col">
+            <!-- CASH FLOW -->
+            <section class="card chart-card" id="cashflow-card" aria-labelledby="cashflow-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="cashflow-title">Cash flow</h2>
+                  <p class="card-sub">Income vs spending · last 6 months</p>
+                </div>
+                <div class="chart-legend" aria-hidden="true">
+                  <span><i class="dot dot-income"></i> Income</span>
+                  <span><i class="dot dot-expense"></i> Spending</span>
+                </div>
+              </div>
+              <div class="chart-wrap" id="cashflow-chart" role="img" aria-label="Bar chart of income and spending over the last six months"></div>
+              <p class="chart-note" id="cashflow-note"></p>
+            </section>
+
+            <!-- TRANSACTIONS -->
+            <section class="card transactions-card" id="transactions-card" aria-labelledby="transactions-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="transactions-title">Transactions</h2>
+                  <p class="card-sub" id="transactions-sub">Your activity for the selected month</p>
+                </div>
+                <span class="count-pill" id="tx-count">0 transactions</span>
+              </div>
+
+              <div class="tx-toolbar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                  <label class="sr-only" for="tx-search">Search transactions</label>
+                  <input type="search" id="tx-search" placeholder="Search transactions…" autocomplete="off">
+                </div>
+                <div class="type-filters" id="tx-type-filters" role="group" aria-label="Filter transactions by type">
+                  <button class="type-filter is-active" type="button" data-type="all" aria-pressed="true">All</button>
+                  <button class="type-filter" type="button" data-type="income" aria-pressed="false">Income</button>
+                  <button class="type-filter" type="button" data-type="expense" aria-pressed="false">Expenses</button>
+                </div>
+              </div>
+
+              <ul class="tx-list" id="tx-list"></ul>
+
+              <div class="tx-empty" id="tx-empty" hidden>
+                <span class="tx-empty-icon" aria-hidden="true">🧾</span>
+                <h3>No transactions to show.</h3>
+                <p>Try a different filter, or add your first entry for this month.</p>
+                <button class="btn btn-primary btn-sm" type="button" data-add-transaction>+ Add a transaction</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="dash-col">
+            <!-- SPENDING BY CATEGORY -->
+            <section class="card donut-card" id="spending-card" aria-labelledby="spending-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="spending-title">Spending by category</h2>
+                  <p class="card-sub" id="spending-sub">Where the money went this month</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-wrap">
+                  <svg id="donut-svg" viewBox="0 0 180 180" role="img" aria-label="Donut chart of spending by category"></svg>
+                  <div class="donut-center" aria-hidden="true">
+                    <span>Spent</span>
+                    <strong id="donut-total">$0</strong>
+                  </div>
+                </div>
+                <ul class="donut-legend" id="donut-legend"></ul>
+              </div>
+            </section>
+
+            <!-- BUDGETS -->
+            <section class="card budgets-card" id="budgets-card" aria-labelledby="budgets-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="budgets-title">Monthly budgets</h2>
+                  <p class="card-sub">How this month is tracking</p>
+                </div>
+                <span class="card-badge" id="budget-badge">On track</span>
+              </div>
+              <ul class="budget-list" id="budget-list"></ul>
+            </section>
+          </div>
+        </div>
+
+        <p class="demo-note">Ledgerly is a front-end demo — your entries are saved only in this browser's local storage.</p>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= ADD TRANSACTION DIALOG ================= -->
+  <dialog class="tx-dialog" id="transaction-dialog" aria-labelledby="tx-dialog-title">
+    <button class="dialog-close" id="tx-dialog-close" type="button" aria-label="Close dialog">✕</button>
+    <form id="tx-form" novalidate>
+      <p class="dialog-kicker">New entry</p>
+      <h2 id="tx-dialog-title">Add a transaction</h2>
+      <p class="dialog-lead">Log a purchase or some money coming in. Your dashboard updates straight away.</p>
+
+      <fieldset class="type-field">
+        <legend>Type</legend>
+        <div class="type-toggle">
+          <label>
+            <input type="radio" name="tx-type" value="expense" checked>
+            <span>Expense</span>
+          </label>
+          <label>
+            <input type="radio" name="tx-type" value="income">
+            <span>Income</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="tx-amount">Amount</label>
+          <div class="amount-input">
+            <span aria-hidden="true">$</span>
+            <input type="number" id="tx-amount" name="amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required aria-describedby="tx-amount-error">
+          </div>
+          <span class="field-error" id="tx-amount-error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="tx-date">Date</label>
+          <input type="date" id="tx-date" name="date" required aria-describedby="tx-date-error">
+          <span class="field-error" id="tx-date-error" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tx-name">Description</label>
+        <input type="text" id="tx-name" name="name" maxlength="42" placeholder="e.g. Coffee with Sam" autocomplete="off" required aria-describedby="tx-name-error">
+        <span class="field-error" id="tx-name-error" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="tx-category">Category</label>
+        <select id="tx-category" name="category" required aria-describedby="tx-category-error"></select>
+        <span class="field-error" id="tx-category-error" aria-live="polite"></span>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" id="tx-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="tx-submit" type="submit">Add transaction</button>
+      </div>
+      <p class="form-status" id="tx-form-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
